@@ -212,7 +212,7 @@ function renderApp(): void {
       <header class="fixed top-0 inset-x-0 z-40 bg-brand-night/95 backdrop-blur-md border-b border-white/10">
         <div class="mx-auto flex max-w-[1480px] items-center justify-between px-6 sm:px-10 lg:px-14 py-3">
           <a href="#inicio" class="flex items-center gap-4">
-            <img src="/logo.png" alt="Folha Serrana TV" class="h-18 w-18 sm:h-22 sm:w-22 rounded-full object-contain bg-white/95 p-0.5 shadow-lg" />
+            <img src="/logo.webp" alt="Folha Serrana TV" class="h-18 w-18 sm:h-22 sm:w-22 rounded-full object-contain bg-white/95 p-0.5 shadow-lg" />
             <div class="leading-none">
               <span class="block font-display text-xl sm:text-2xl font-extrabold tracking-tight text-white">
                 FOLHA <span class="text-brand-mint">SERRANA</span>
@@ -247,6 +247,8 @@ function renderApp(): void {
         <img
           src="${SITE_CONFIG.heroImage}"
           alt="Vista aérea de Iracema-CE com Igreja Matriz e açude"
+          fetchpriority="high"
+          decoding="async"
           class="absolute inset-0 h-full w-full object-cover object-center"
         />
 
@@ -468,6 +470,8 @@ function renderApp(): void {
                 <img
                   src="${item.image}"
                   alt="${item.title}"
+                  loading="lazy"
+                  decoding="async"
                   class="h-full w-full object-cover group-hover:scale-105 transition duration-500"
                 />
                 <div class="absolute inset-0 bg-linear-to-t from-brand-night/95 via-brand-night/45 to-transparent"></div>
@@ -539,7 +543,7 @@ function renderApp(): void {
         (biz) => `
               <div class="group flex flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm hover:shadow-lg transition">
                 <div class="relative h-52 overflow-hidden">
-                  <img src="${biz.image}" alt="${biz.name}" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+                  <img src="${biz.image}" alt="${biz.name}" loading="lazy" decoding="async" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
                   <div class="absolute inset-0 bg-linear-to-t from-brand-night/85 via-transparent to-transparent"></div>
                   <div class="absolute bottom-3.5 left-4 right-4 flex items-center gap-2.5 text-white">
                     <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-bright text-brand-night">
@@ -602,6 +606,8 @@ function renderApp(): void {
                 <img
                   src="${spot.image}"
                   alt="${spot.name}"
+                  loading="lazy"
+                  decoding="async"
                   class="h-full w-full object-cover group-hover:scale-105 transition duration-700"
                 />
                 <div class="absolute inset-0 bg-linear-to-b from-black/65 via-transparent to-black/75"></div>
@@ -609,7 +615,7 @@ function renderApp(): void {
                 <!-- Cabeçalho estilo Story -->
                 <div class="absolute top-4 left-4 right-4 flex items-center gap-2.5">
                   <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white p-1 ring-2 ring-brand-mint">
-                    <img src="/logo.png" alt="Folha Serrana TV" class="h-full w-full object-contain" />
+                    <img src="/logo.webp" alt="Folha Serrana TV" loading="lazy" decoding="async" class="h-full w-full object-contain" />
                   </div>
                   <div class="min-w-0 leading-tight">
                     <p class="truncate text-xs font-bold text-white">folhaserranatv</p>
@@ -716,6 +722,8 @@ function renderApp(): void {
                   <img
                     src="${SITE_CONFIG.reporterImage}"
                     alt="${SITE_CONFIG.reporterName}"
+                    loading="lazy"
+                    decoding="async"
                     class="h-[420px] w-full object-cover object-top"
                   />
                 </div>
@@ -789,7 +797,7 @@ function renderApp(): void {
             <!-- Coluna 1: Marca e redes -->
             <div class="md:col-span-5 space-y-4">
               <div class="flex items-center gap-3">
-                <img src="/logo.png" alt="Folha Serrana TV" class="h-10 w-10 rounded-full bg-white p-0.5 object-contain" />
+                <img src="/logo.webp" alt="Folha Serrana TV" loading="lazy" decoding="async" class="h-10 w-10 rounded-full bg-white p-0.5 object-contain" />
                 <div>
                   <span class="font-display text-lg font-extrabold tracking-tight text-white">
                     FOLHA <span class="text-brand-mint">SERRANA TV</span>
@@ -925,4 +933,4 @@ function renderApp(): void {
 
 renderApp();
 fetchIracemaWeather();
-setInterval(updateLiveWidgetsDOM, 1000);
+setInterval(updateLiveWidgetsDOM, 15000);
